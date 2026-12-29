@@ -16,7 +16,7 @@ E-Kasa; kafe, büfe, dükkan, kuaför, tamirci gibi küçük işletmelerin günl
 
 ## Ekran Görüntüleri
 
-Aşağıdaki görüntüler uygulamanın kendisinden, örnek verilerle alınmıştır.
+Aşağıdaki görüntüler uygulamanın kendisinden, örnek verilerle ve koyu temayla alınmıştır.
 
 **Kasa** — Masa grid'i, dolu masalar ve açık adisyonlar
 
@@ -26,7 +26,7 @@ Aşağıdaki görüntüler uygulamanın kendisinden, örnek verilerle alınmış
 
 ![Adisyon düzenleme ekranı](assets/adisyon.png)
 
-**Ödeme** — Ödeme alma penceresi: ödeme türü seçimi, tutar ve kalan bakiye
+**Ödeme** — Ödeme alma penceresi: ödeme türü seçimi, tutar, kalan bakiye ve ödeme satırı
 
 ![Ödeme alma penceresi](assets/odeme.png)
 
@@ -43,6 +43,10 @@ Aşağıdaki görüntüler uygulamanın kendisinden, örnek verilerle alınmış
 ![Ayarlar sayfası](assets/ayarlar.png)
 
 ## Özellikler
+
+### Arayüz
+
+- Göz yormayan sıcak koyu tema: bütün gün metin ve tablo okumaya uygun, düşük parlaklıklı arayüz.
 
 ### Kasa & Adisyon
 
