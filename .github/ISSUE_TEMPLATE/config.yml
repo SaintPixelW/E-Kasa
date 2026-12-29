@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Sürümler ve indirilebilir kurulum dosyaları
+    url: https://github.com/SaintPixelW/E-Kasa/releases
+    about: Sürüm notları, MSI kurulum dosyası ve SHA-256 doğrulama dosyası
+  - name: Lisans Sözleşmesi (EULA)
+    url: https://github.com/SaintPixelW/E-Kasa/blob/main/EULA.md
+    about: E-Kasa kullanım koşulları

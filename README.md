@@ -1,178 +1,239 @@
+<img src="assets/banner.png" alt="E-Kasa — çevrimdışı Windows kasa/POS uygulaması" width="100%">
+
 # E-Kasa
 
-Windows'ta tek bilgisayarda çalışan, çevrimdışı, ücretsiz kasa/POS uygulaması.
+**Tek bilgisayarda çalışan, tamamen çevrimdışı, ücretsiz Windows kasa/POS uygulaması.**
 
-[![Sürüm](https://img.shields.io/github/v/release/SaintPixelW/E-Kasa?label=s%C3%BCr%C3%BCm&color=0F4C46)](https://github.com/SaintPixelW/E-Kasa/releases/latest)
-[![İndirme](https://img.shields.io/github/downloads/SaintPixelW/E-Kasa/total?label=indirme&color=0F4C46)](https://github.com/SaintPixelW/E-Kasa/releases/latest)
-![Platform](https://img.shields.io/badge/Windows-10%2F11%20x64-0F4C46)
+[![Sürüm](https://img.shields.io/github/v/release/SaintPixelW/E-Kasa?label=s%C3%BCr%C3%BCm&color=3F8F7B)](https://github.com/SaintPixelW/E-Kasa/releases/latest)
+[![İndirme](https://img.shields.io/github/downloads/SaintPixelW/E-Kasa/total?label=indirme&color=3F8F7B)](https://github.com/SaintPixelW/E-Kasa/releases/latest)
+![Platform](https://img.shields.io/badge/Windows-10%2F11%20x64-3F8F7B)
+![Lisans](https://img.shields.io/badge/lisans-%C3%BCcretsiz%20%C2%B7%20kapal%C4%B1%20kaynak-E0B25C)
+[![Son sürüm](https://img.shields.io/github/release-date/SaintPixelW/E-Kasa?label=son%20s%C3%BCr%C3%BCm&color=3F8F7B)](https://github.com/SaintPixelW/E-Kasa/releases/latest)
 
-## İndir
+**[Windows için ücretsiz indir](https://github.com/SaintPixelW/E-Kasa/releases/latest)** · [Kurulum](#kurulum-ve-ayarlar) · [Sık Sorulanlar](#sık-sorulanlar) · [Sürüm Notları](https://github.com/SaintPixelW/E-Kasa/releases)
 
-**[Releases sayfasından indir](https://github.com/SaintPixelW/E-Kasa/releases/latest)**
+Ücretsiz · Reklamsız · Hesap gerektirmez · Abonelik yok · İnternet gerektirmez · Veriler sizde kalır
 
-Dosya: `E-Kasa-Setup-x.y.z.msi` — Windows 10/11 x64 • Ücretsiz • Çevrimdışı • Tek bilgisayar
+## Neden E-Kasa?
 
-E-Kasa; kafe, büfe, dükkan, kuaför, tamirci gibi küçük işletmelerin günlük satışlarını tek bilgisayarda yürütmesi için tasarlanmıştır. Akış kısadır: adisyon aç → ürün ekle → ödeme al → fiş bas. Kurulumdan sonra internet bağlantısına ihtiyaç duymaz; tüm veriler işletmenin bilgisayarında kalır.
+Kafe, büfe, dükkan, kuaför veya atölyenizde günlük satışı tek bilgisayardan yürütmek için tasarlandı. Ekran kalabalık değil; akış kısa: adisyon aç, ürün ekle, ödeme al, istersen fiş bas. Tüm veriler işletmenizin bilgisayarında kalır; bulut hesabı, abonelik veya sürekli internet gerekmez.
+
+| | Kasa defteri / Excel | E-Kasa |
+| --- | --- | --- |
+| Satış akışı | Her satırı elle yazmak, toplamı elle kontrol etmek | Masalar ve açık adisyonlar tek ekranda; ürünler tek dokunuşla eklenir |
+| Ödeme | Ödeme türünü ve tutarı ayrı ayrı not etmek | Parçalı ödeme (ör. Nakit + Kredi Kartı) aynı adisyonu kapatır |
+| Fiş | Elle yazmak veya ayrı bir program kullanmak | ESC/POS termal yazıcıdan satış fişi yazdırma (isteğe bağlı) |
+| Rapor | Formül kurmak, tabloları ayrı ayrı hazırlamak | Tarih aralığı seçip özet, KDV, ürün ve kategori raporunu Excel/PDF alma |
+| Stok | Satış düştükçe elle güncellemek | İsteğe bağlı stok takibi: satışta düşer, iptalde geri eklenir, azalan stok uyarır |
+| Veri ve maliyet | Dosya kaybolabilir; bulut çözümler aylık ücret ister | Ücretsiz, reklamsız, hesapsız; veriler kendi bilgisayarınızda |
+
+## Kimler için uygun?
+
+- Kafe, çay ocağı, büfe ve küçük restoranlar
+- Paket satış yapan tezgahlar ve küçük marketler
+- Kuaför, berber, tamirci ve atölyeler gibi adisyonla çalışan işletmeler
+- Tek bilgisayarda, internetsiz çalışmak isteyen küçük işletmeler
+
+## Kimler için uygun değil?
+
+- **ÖKC / mali fiş / e-fatura** zorunluluğu olan işletmeler: E-Kasa bir ÖKC değildir ve mali fiş yükümlülüğünü karşılamaz.
+- Kart veya yemek kartı **provizyonu** (banka / POS entegrasyonu) gerektiren işletmeler: Ödeme türleri yalnızca kayıt içindir.
+- **Çoklu kasa / şube** senkronizasyonu veya ağ üzerinden birden fazla bilgisayarın aynı veriye bağlanmasını isteyenler.
+- **Personel yetkisi / kullanıcı hesabı** ayrımına ihtiyaç duyanlar.
+- **Kısmi iade, indirim** veya mutfak ekranı gibi ek satış modülleri arayanlar.
+
+## 3 Adımda Başla
+
+1. **İndir:** [Releases](https://github.com/SaintPixelW/E-Kasa/releases/latest) sayfasından `E-Kasa-Setup-0.4.0.msi` dosyasını (ve `.msi.sha256` doğrulama dosyasını) indirin. İndirdiğiniz dosyanın özetini şu komutla kontrol edebilirsiniz:
+   ```powershell
+   Get-FileHash .\E-Kasa-Setup-0.4.0.msi -Algorithm SHA256
+   ```
+   Çıkan özet, `.msi.sha256` dosyasındaki değerle aynı olmalıdır.
+2. **Kur ve ayarla:** MSI dosyasını çalıştırın (Windows yönetici izni ister). MSI imzasız olduğu için SmartScreen "bilinmeyen yayıncı" uyarısı gösterebilir; **Daha fazla bilgi** → **Yine de çalıştır** ile devam edin. Kurulumdan sonra Ayarlar'dan işletme bilgilerinizi, masalarınızı ve isterseniz yazıcınızı girin.
+3. **Satışa başla:** Kasa ekranında masa veya açık adisyon seçin, ürünleri ekleyin, **Ödeme Al** ile nakit/kart gibi türleri işleyin. Fiş istemiyorsanız yazıcı ayarı yapmanız gerekmez.
 
 ## Ekran Görüntüleri
 
-Aşağıdaki görüntüler uygulamanın kendisinden, örnek verilerle ve koyu temayla alınmıştır.
+Aşağıdaki görüntüler uygulamanın kendisinden, örnek işletme verileriyle alınmıştır.
 
-**Kasa** — Masa grid'i, dolu masalar ve açık adisyonlar
-
-![Kasa ekranı: masa grid'i ve açık adisyonlar](assets/kasa.png)
-
-**Adisyon** — Kategori sekmeleri, hızlı ürün ekleme, kalemler ve toplam
-
-![Adisyon düzenleme ekranı](assets/adisyon.png)
-
-**Ödeme** — Ödeme alma penceresi: ödeme türü seçimi, tutar, kalan bakiye ve ödeme satırı
-
-![Ödeme alma penceresi](assets/odeme.png)
-
-**Ürünler** — Kategoriler ve ürün listesi (fiyat, KDV, stok)
-
-![Ürünler sayfası](assets/urunler.png)
-
-**Raporlar** — Bugünün özeti: ciro, adisyon, kalem, KDV, ödeme türleri, ürün ve kategori toplamları
-
-![Raporlar sayfası: özet sekmesi](assets/raporlar.png)
-
-**Ayarlar** — İşletme bilgileri, ödeme türleri, masalar ve fiş yazıcısı
-
-![Ayarlar sayfası](assets/ayarlar.png)
+| | |
+| --- | --- |
+| <img src="assets/kasa.png" width="100%" alt="Kasa ekranı: masa grid'i ve açık adisyonlar"><br>**Kasa** — Masalar tek bakışta; dolu masada açık tutar ve saat görünür. | <img src="assets/adisyon.png" width="100%" alt="Adisyon ekranı: ürünler, kalemler ve toplam"><br>**Adisyon** — Kategori ve arama ile hızlı ürün ekleme, kalem adetleri ve toplam. |
+| <img src="assets/odeme.png" width="100%" alt="Ödeme alma penceresi: ödeme türü, tutar ve kalan"><br>**Ödeme** — Parçalı ödeme satırları, kalan tutar ve seçili ödeme türü. | <img src="assets/urunler.png" width="100%" alt="Ürünler sayfası: kategoriler, fiyat, KDV ve stok"><br>**Ürünler** — Kategoriler, fiyatlar, KDV oranları ve isteğe bağlı stok. |
+| <img src="assets/raporlar.png" width="100%" alt="Raporlar sayfası: ciro, KDV, ödeme, ürün ve kategori özeti"><br>**Raporlar** — Bugün, dün, bu hafta veya tarih aralığı; Excel ve PDF dışa aktarma. | <img src="assets/bugunun-satis.png" width="100%" alt="Bugünün Satışları penceresi: ödenmiş adisyonlar ve işlemler"><br>**Bugünün Satışları** — Günün ödenmiş satışları; fişi yeniden yazdırma ve aynı gün iptal. |
+| <img src="assets/ayarlar.png" width="100%" alt="Ayarlar sayfası: işletme bilgileri, ödeme türleri ve masalar"><br>**Ayarlar** — İşletme bilgileri, ödeme türleri, masalar, yazıcı ve arayan numara. | <img src="assets/guncelleme.png" width="100%" alt="Ayarlar güncellemeler bölümü: sürüm ve güncelleme denetimi"><br>**Güncellemeler** — Sürüm bilgisi, denetim ve tek tıkla indirip kurma. |
 
 ## Özellikler
 
-### Arayüz
+### Kasa ve Adisyon
 
-- Göz yormayan sıcak koyu tema: bütün gün metin ve tablo okumaya uygun, düşük parlaklıklı arayüz.
+- **Masa grid'i:** Boş ve dolu masalar tek ekranda; dolu masada açık tutar, durum ve açılış saati görünür.
+- **Açık adisyon:** Masa seçmeden paket/tezgah satışı için adisyon açabilir, adisyona etiket verebilirsiniz.
+- **Hızlı ürün ekleme:** Kategori filtresi ve arama ile ürün ekleme, adet artırma/azaltma, kalem silme.
+- **Parçalı ödeme:** Aynı adisyonu birden fazla ödeme türüyle kapatabilirsiniz (ör. Yemek Kartı + Nakit).
+- **Masa taşıma ve birleştirme:** Açık adisyonu başka masaya taşıyabilir veya iki adisyonu birleştirebilirsiniz.
+- **Aynı gün iptal:** Aynı gün içinde ödenmiş satışı iptal edebilirsiniz; iptaller raporda ayrıca listelenir.
+- **Bugünün Satışları:** Günün ödenmiş adisyonları, ödeme dökümü, fişi yeniden yazdırma ve aynı gün iptal.
 
-### Kasa & Adisyon
+### Ürün ve Stok
 
-- Masa grid'i: boş ve dolu masalar tek ekranda; dolu masada tutar ve açılış saati görünür.
-- Masa seçmeden açık adisyon açabilme (paket, tezgah vb.) ve adisyona etiket verebilme.
-- Adisyona hızlı ürün ekleme: kategori filtresi, arama, adet artırma/azaltma, kalem silme.
-- Parçalı ödeme: aynı adisyonu birden fazla ödeme türüyle kapatabilme (ör. Yemek Kartı + Nakit).
-- Masa taşıma ve açık adisyonları birleştirme.
-- Adisyona müşteri ilişkilendirme.
-- Aynı gün içinde ödenmiş satışı iptal etme; iptal edilen satışlar raporlarda ayrıca listelenir.
-- **Bugünün Satışları**: günün ödenmiş adisyonları, ödeme bilgileri, fişi yeniden yazdırma ve aynı gün iptal.
-
-### Ürün & Stok
-
-- Kategori ve ürün yönetimi: ekleme, düzenleme, silme, arama.
+- Kategori ve ürün yönetimi: ekleme, düzenleme, silme ve arama.
 - Ürün bazında ad, fiyat ve KDV oranı.
-- İsteğe bağlı stok takibi: ödeme alındığında stok düşülür, iptalde geri eklenir; stoğu 0 veya altına düşen ürünler için ödeme sonrası uyarı gösterilir.
+- İsteğe bağlı stok takibi: ödeme alındığında stok düşer, iptalde geri eklenir; stoğu sıfıra veya altına düşen ürünler için ödeme sonrası uyarı gösterilir.
 
 ### Ödeme Türleri
 
-- Varsayılan olarak Nakit, Kredi Kartı, Hediye ve Yemek Kartı gelir.
+- Varsayılan olarak Nakit, Kredi Kartı, Hediye ve Yemek Kartı hazır gelir.
 - Ayarlar > Ödeme Türleri bölümünden yeni tür eklenebilir, adı değiştirilebilir veya silinebilir.
-- Tüm türler yalnızca ödeme kaydıdır; kart provizyonu veya banka entegrasyonu yapılmaz.
+- Ödeme türleri yalnızca kayıt ve raporlama içindir; kart provizyonu veya banka entegrasyonu yapılmaz.
 
 ### Fiş Yazıcısı
 
 - ESC/POS termal fiş yazıcı desteği; 80 mm ve 58 mm kâğıt genişliği.
-- Bağlantı seçenekleri: Windows yazıcı kuyruğu (USB/sürücü) veya ağ üzerinden TCP 9100 (IP:9100).
-- Otomatik algılama: Windows yazıcıları, USB yazıcı aygıtları ve yerel ağdaki 9100 portu açık yazıcılar taranır; manuel IP/port ekleme de mümkündür.
-- Kodlama seçenekleri: CP857, CP1254, CP437.
-- Test baskı; ödeme sonrası otomatik fiş yazdırma (kapatılabilir) veya Bugünün Satışları ekranından elle fiş yazdırma.
+- Windows yazıcı kuyruğu üzerinden USB/sürücü yazıcılar veya ağ üzerinden (IP adresi ve port ile) yazıcı bağlantısı.
+- Otomatik tarama, listeden seçim, manuel IP/port ekleme ve test baskı.
+- Türkçe karakter desteği; ödeme sonrası otomatik fiş yazdırma kapatılabilir.
+- Yazıcı zorunlu değildir; yazıcı olmadan da satış, ödeme ve raporlar çalışır.
 
-### Müşteri & Arayan Numara
+### Müşteri ve Arayan Numara
 
-- Müşteri kayıtları: ad, telefon, adres, not; ad, telefon, adres veya not üzerinden arama.
-- Gelen arama popup'ı: USB modem (COM port üzerinden AT komutu) veya seri metin çıktısı veren arayan-numara cihazı desteklenir; TAPI kullanılmaz.
-- Numara kayıtlıysa müşteri adı, adresi ve notu görünür; kayıtlı değilse **Müşteri Olarak Kaydet** ile tek tıkla kayıt yapılabilir.
-- Ayarlar > Arayan Numara Cihazı: cihazları tarama, otomatik seçim, baud seçimi, bağlantı durumu; test için telefonu arayın.
+- Müşteri kayıtları: ad, telefon, adres ve not; ad, telefon, adres veya nottan arama.
+- Arayan numara popup'ı: gelen aramada numara kayıtlıysa müşteri adı, adresi ve notu görünür.
+- Kayıtlı olmayan numara için **Müşteri Olarak Kaydet** ile tek tıkla kayıt.
+- Ayarlar > Arayan Numara Cihazı: cihazları tarama, otomatik seçim, baud seçimi, bağlanma ve durum.
 
 ### Raporlar
 
-- Tarih aralığı seçimi: Başlangıç/Bitiş veya Bugün, Dün, Bu Hafta, Bu Ay kısayolları.
-- Özet kartları: Ciro, Adisyon sayısı, Kalem adedi, KDV Toplamı ve İptal.
-- Sekmeler: Özet (ödeme türleri, KDV dökümü, ürün ve kategori toplamları), Satış Detayı (kalem bazında) ve İptaller.
-- Raporu Excel (.xlsx) veya PDF olarak dışa aktarma.
+- Tarih aralığı: Başlangıç/Bitiş veya Bugün, Dün, Bu Hafta, Bu Ay kısayolları.
+- Özet kartları: Ciro, Adisyon, Kalem, KDV Toplamı ve İptal.
+- Sekmeler: Özet (ödeme türleri, KDV dökümü, ürün ve kategori toplamları), Satış Detayı ve İptaller.
+- Raporu Excel (`.xlsx`) veya PDF olarak dışa aktarma.
 
-### Ayarlar
+### Arayüz
 
-| Bölüm | Ne yapar |
-| --- | --- |
-| İşletme | İşletme adı, adres, telefon ve fiş alt yazısı |
-| Ödeme Türleri | Ödeme türü ekleme, adını değiştirme, silme |
-| Masalar | Masa ekleme, adını değiştirme, silme |
-| Fiş Yazıcısı | Yazıcı tarama, manuel IP/port ekleme, kâğıt genişliği, kodlama, otomatik yazdırma, test baskı |
-| Arayan Numara Cihazı | Cihaz tarama, otomatik seçim, baud, bağlanma ve durum |
-| Veri Klasörü | Veri klasörünü açma |
-| Güncellemeler | Sürüm bilgisi, güncelleme denetimi, indirme ve kurma |
+- Göz yormayan sıcak koyu tema: bütün gün metin ve tablo okumaya uygun, düşük parlaklıklı arayüz.
+- Net durum renkleri ve okunaklı yazı tipleri; klavye ile hızlı giriş (ödeme penceresinde Enter ile satır ekleme).
 
-## Otomatik Güncelleme
+### Ayarlar ve Güncelleme
 
-- Uygulama her açılışta GitHub'daki resmi sürüm akışını (`SaintPixelW/E-Kasa` Releases) sessizce denetler.
+- İşletme bilgileri, ödeme türleri, masalar, fiş yazıcısı, arayan numara cihazı ve veri klasörü tek yerde.
+- Açılışta sessiz güncelleme denetimi; yeni sürüm varsa bildirim çubuğu.
+- Tek tıkla indir ve kur; indirilen dosyanın SHA-256 özeti doğrulanır, doğrulanamayan dosya kurulmaz.
+
+<details>
+<summary>Teknik ayrıntılar</summary>
+
+- **Fiş:** ESC/POS komutları; yazıcı bağlantısı Windows yazıcı kuyruğu (RAW) veya TCP 9100. Windows kuyruğunda görünen USB yazıcılar kullanılabilir; kuyruğu olmayan USB aygıtlar bilgi amaçlı listelenir. Kodlama seçenekleri: CP857 (varsayılan), CP1254, CP437; fişte `₺` yerine `TL` yazılır.
+- **Arayan numara:** USB modem üzerinden AT komutları (COM port) veya seri metin çıktısı veren arayan numara cihazı. TAPI desteği yoktur. Ham veri günlüğü `logs\callerid-raw.log` dosyasına yazılır.
+- **Veritabanı:** Yerel SQLite (`ekasa.db`); tüm tutarlar kuruş cinsinden tam sayı olarak tutulur. Veriler `%ProgramData%\E-Kasa` altında; günlükler `logs\` altındadır.
+- **Güncelleme:** GitHub Releases API'si (`SaintPixelW/E-Kasa`) kullanılır; indirilen MSI `%LOCALAPPDATA%\E-Kasa\updates` klasörüne iner, gizli PowerShell betiği uygulamanın kapanmasını bekler ve yönetici izniyle kurar. Ayrıntılı günlük: `logs\update.log`.
+- **Çevrimdışı:** Uygulama yerel ağ dışında yalnızca güncelleme denetimi ve onaylı güncelleme indirmesi için internete çıkar.
+
+</details>
+
+## Verileriniz ve Gizlilik
+
+- Satışlar, adisyonlar, ürünler, müşteriler ve ayarlar `%ProgramData%\E-Kasa\ekasa.db` dosyasındaki yerel SQLite veritabanında tutulur.
+- Bulut yok, hesap yok, reklam yok, telemetri yok. Verileriniz bilgisayarınızdan dışarı gönderilmez.
+- İnternet yalnızca üç durumda kullanılır: açılıştaki güncelleme denetimi (GitHub API), sizin onayınızla güncelleme indirmesi ve ağ üzerinden fiş yazıcısı.
+- **Yedekleme:** Uygulama kapalıyken `%ProgramData%\E-Kasa` klasörünü kopyalamanız yeterlidir. Başka bir bilgisayara taşımak için aynı klasörü yeni bilgisayarda aynı yola kopyalayın.
+- Veritabanı şifreli değildir; aynı bilgisayardaki Windows kullanıcıları dosyaya erişebilir. Müşteri verilerinizin korunması (KVKK dahil) işletmenizin sorumluluğundadır.
+- Arayan numara cihazı kullanılıyorsa ham arama verileri `%ProgramData%\E-Kasa\logs\callerid-raw.log` dosyasına yazılır.
+
+## Güncellemeler
+
+- Uygulama her açılışta GitHub'daki resmi sürüm akışını sessizce denetler.
 - Yeni sürüm varsa üstte bildirim çubuğu çıkar; **İndir ve Kur** ile indirme ve kurulum başlar, **Kapat** ile gizlenebilir.
-- Ayarlar > Güncellemeler bölümünde sürüm bilgisi ve sürüm notları görünür; **Denetle** ile denetim elle çalıştırılabilir.
-- İndirilen MSI'ın SHA-256 özeti GitHub'daki sürüm bilgisi veya `.msi.sha256` dosyasıyla karşılaştırılır; doğrulanamayan dosya kurulmaz.
+- Ayarlar > Güncellemeler bölümünde sürüm bilgisi, sürüm notları ve **Denetle** düğmesi bulunur.
+- İndirilen MSI'ın SHA-256 özeti doğrulanır; doğrulanamayan dosya kurulmaz.
 - Kurulum per-machine yapıldığı için Windows yönetici izni (UAC) isteyebilir. Uygulama kapanır, kurulum tamamlanınca yeniden açılır.
+- Güncelleme zorunlu değildir; istediğiniz zaman erteleyebilir veya bildirimi kapatabilirsiniz.
 
-## Kurulum
+## Kurulum ve ayarlar
 
-1. [Releases](https://github.com/SaintPixelW/E-Kasa/releases/latest) sayfasından `E-Kasa-Setup-x.y.z.msi` dosyasını indirin.
-2. İndirilen dosyayı çalıştırın. Windows yönetici izni (UAC) ister; kurulum bilgisayardaki tüm kullanıcılar için `Program Files\E-Kasa` klasörüne yapılır.
-3. MSI imzasız olduğu için Windows SmartScreen "bilinmeyen yayıncı" uyarısı gösterebilir: **Daha fazla bilgi** → **Yine de çalıştır** ile devam edin.
-4. Kurulum sihirbazını tamamlayın. Masaüstüne ve Başlat menüsüne `E-Kasa` kısayolu eklenir.
-5. Uygulamayı açın ve aşağıdaki ilk ayarları yapın.
+1. [Releases](https://github.com/SaintPixelW/E-Kasa/releases/latest) sayfasından `E-Kasa-Setup-0.4.0.msi` dosyasını indirin.
+2. MSI dosyasını çalıştırın. Windows yönetici izni (UAC) ister; kurulum bilgisayardaki tüm kullanıcılar için `Program Files\E-Kasa` klasörüne yapılır. MSI imzasız olduğu için SmartScreen uyarısı çıkabilir: **Daha fazla bilgi** → **Yine de çalıştır**.
+3. Kurulum sihirbazını tamamlayın. Masaüstüne ve Başlat menüsüne `E-Kasa` kısayolu eklenir.
+4. Uygulamayı açın ve Ayarlar'dan ilk ayarları yapın:
+   - **İşletme:** İşletme adı, adres, telefon ve fiş alt yazısını girip **Kaydet**'e basın.
+   - **Masalar:** Masalarınızı ekleyin veya adlarını değiştirin.
+   - **Ödeme Türleri:** Nakit, Kredi Kartı, Hediye ve Yemek Kartı hazır gelir; ihtiyacınıza göre düzenleyin.
+   - **Fiş Yazıcısı (isteğe bağlı):** **Tara** ile yazıcıyı bulup seçin, kâğıt genişliğini (80/58 mm) belirleyip **Kaydet** ve **Test Baskı** yapın.
+   - **Arayan Numara Cihazı (isteğe bağlı):** **Cihazları Tara** ile cihazı bulun, seçin (veya **Otomatik Seç**), baud değerini belirleyip **Kaydet ve Bağlan**'a basın.
 
-## İlk Ayarlar
+## Sık Sorulanlar
 
-1. **İşletme bilgileri:** Ayarlar > İşletme bölümünde işletme adı, adres, telefon ve fiş alt yazısını girip **Kaydet**'e basın.
-2. **Masalar:** Ayarlar > Masalar bölümünde masalarınızı (ör. Masa 1, Masa 2...) ekleyin, gerekirse adlarını değiştirin.
-3. **Ödeme türleri:** Ayarlar > Ödeme Türleri bölümünde Nakit, Kredi Kartı, Hediye ve Yemek Kartı hazır gelir; ihtiyacınıza göre yeni tür ekleyin, adını değiştirin veya silin.
-4. **Fiş yazıcısı:** Ayarlar > Fiş Yazıcısı bölümünde **Tara** ile yazıcıları bulun, listeden seçip **Seç**'e basın (veya ağ yazıcısı için IP ve port girip **Ekle ve Seç**). Kâğıt genişliği (80/58 mm), kodlama (CP857/CP1254/CP437) ve "Otomatik yazdır" seçeneklerini ayarlayıp **Kaydet** ve ardından **Test Baskı** yapın.
-5. **Arayan numara cihazı:** Ayarlar > Arayan Numara Cihazı bölümünde **Cihazları Tara** ile cihazı bulun, seçin (veya **Otomatik Seç**), baud değerini belirleyip **Kaydet ve Bağlan**'a basın. Test için telefonu arayın; numara ekranda görünmelidir.
+### Ücretli mi?
 
-## SSS
+Hayır. E-Kasa ücretsizdir; reklam göstermez, hesap açmanızı istemez, abonelik veya ehliyet anahtarı gerektirmez. Kaynak kodu kapalıdır; kullanım koşulları [EULA.md](EULA.md) dosyasındadır.
 
-### Verilerim nerede?
+### ÖKC, mali fiş veya e-fatura düzenliyor mu?
 
-Veriler `%ProgramData%\E-Kasa` klasöründeki yerel SQLite veritabanında (`ekasa.db`) tutulur. Hiçbir veri bilgisayarınızdan dışarı gitmez; yedeklemek için bu klasörü kopyalamanız yeterlidir.
+Hayır. E-Kasa bir ÖKC (yeni nesil yazar kasa) değildir ve mali fiş yükümlülüğünü karşılamaz. Yazıcıdan basılan fiş işletme içi satış fişidir; mali fiş veya e-fatura yerine geçmez.
 
-### İnternet gerekir mi?
+### Birden fazla bilgisayarda kullanabilir miyim?
 
-Hayır. Uygulama çevrimdışı çalışır. İnternet yalnızca otomatik güncelleme denetimi ve ağ üzerinden (IP:9100) fiş yazıcısı kullanıldığında gerekir.
+E-Kasa tek bilgisayar için tasarlanmıştır. Bilgisayarlar arası senkronizasyon, çoklu kasa veya şube desteği yoktur.
 
-### Güncellemeler nasıl gelir?
+### Verilerimi nasıl yedeklerim veya taşırım?
 
-Uygulama açılışta GitHub Releases'i denetler; yeni sürüm varsa bildirim çubuğu çıkar. Ayarlar > Güncellemeler bölümünden **İndir ve Kur** ile güncellenir. İndirilen MSI'ın SHA-256 değeri doğrulanır; doğrulanamayan dosya kurulmaz.
+Uygulama kapalıyken `%ProgramData%\E-Kasa` klasörünü kopyalayın. Başka bir bilgisayara taşımak için bu klasörü yeni bilgisayarda aynı yola kopyalayıp E-Kasa'yı açmanız yeterlidir. Veritabanı şifreli değildir; yedeği güvenli bir yerde tutun.
 
-### Fiş yazıcım uyumlu mu?
+### Windows SmartScreen neden uyarı gösteriyor?
 
-ESC/POS komutlarını destekleyen termal fiş yazıcıları desteklenir. USB/Windows yazıcı kuyruğu veya ağ üzerinden IP:9100 kullanılabilir. Ayarlar > Fiş Yazıcısı bölümünde **Tara** ile yazıcınızı bulup **Test Baskı** yapabilirsiniz.
+MSI kurulum dosyası dijital olarak imzalanmamıştır; bu yüzden Windows "bilinmeyen yayıncı" uyarısı gösterebilir. **Daha fazla bilgi** → **Yine de çalıştır** ile devam edebilirsiniz. İndirdiğiniz dosyanın SHA-256 özetini sürümle birlikte yayımlanan `.msi.sha256` dosyasıyla karşılaştırabilirsiniz.
+
+### Fiş yazıcısı zorunlu mu?
+
+Hayır. Yazıcı olmadan da satış, ödeme, stok ve raporlar çalışır. ESC/POS destekli termal yazıcınız varsa Ayarlar > Fiş Yazıcısı bölümünden ekleyip test baskı yapabilirsiniz.
 
 ### Arayan numara nasıl çalışır?
 
-COM port üzerinden USB modem (AT komutuyla) veya seri metin gönderen bir arayan-numara cihazı bağlanır; TAPI desteklenmez. Arama geldiğinde numara kayıtlıysa müşteri adıyla popup açılır, değilse tek tıkla müşteri olarak kaydedilebilir.
+USB arayan numara cihazı veya seri metin çıktısı veren USB modem, bilgisayara bağlanır; Ayarlar > Arayan Numara Cihazı bölümünden cihaz taranıp seçilir ve **Kaydet ve Bağlan**'a basılır. Telefon aradığında numara kayıtlıysa müşteri bilgisiyle popup açılır; kayıtlı değilse tek tıkla kaydedilebilir. TAPI desteği yoktur.
 
-### Yemek kartı / kart provizyonu var mı?
+### Hata veya öneri nasıl bildiririm?
 
-Hayır. E-Kasa banka veya yemek kartı provizyonu yapmaz. Nakit, Kredi Kartı, Hediye ve Yemek Kartı yalnızca ödeme türü kaydıdır; tutarlar raporlarda bu türlere göre toplanır.
+[GitHub Issues](https://github.com/SaintPixelW/E-Kasa/issues) üzerinden bildirebilirsiniz. Lütfen hata kaydına **müşteri adı, telefon numarası veya satış verisi eklemeyin**; gerekirse `%ProgramData%\E-Kasa\logs\error.log` dosyasındaki ilgili satırı paylaşın.
 
-### Kaynak kodu açık mı?
+### Güncelleme zorunlu mu?
 
-Hayır. E-Kasa ücretsiz, kapalı kaynak bir yazılımdır. Ayrıntılar için [EULA.md](EULA.md) dosyasına bakın.
+Hayır. Uygulama açılışta yeni sürüm olup olmadığını sessizce denetler; kurulumu siz onaylarsınız. Bildirimi kapatabilir veya sonraki bir zamana erteleyebilirsiniz.
 
-### Hangi Windows sürümlerini destekler?
+### İnternet gerekir mi?
 
-Windows 10 ve Windows 11 (x64). Ek .NET kurulumu gerekmez.
+Hayır. Uygulama çevrimdışı çalışır. İnternet yalnızca güncelleme denetimi, onayladığınız güncelleme indirmesi ve ağ üzerinden fiş yazıcısı kullanıldığında gerekir.
 
 ## Sistem Gereksinimleri
 
 | | |
 | --- | --- |
-| İşletim sistemi | Windows 10 / Windows 11 (x64) |
-| Çalışma zamanı | Ek .NET kurulumu gerekmez (uygulama kendi çalışma zamanını içerir) |
-| İnternet | Gerekmez (güncelleme denetimi ve ağ yazıcısı hariç) |
-| Veri konumu | `%ProgramData%\E-Kasa` (yerel SQLite) |
-| İsteğe bağlı donanım | ESC/POS termal fiş yazıcısı; USB modem veya seri arayan-numara cihazı |
+| İşletim sistemi | Windows 10 veya Windows 11 (x64) |
+| Çalışma zamanı | Ek .NET kurulumu gerekmez; çalışma zamanı uygulamayla birlikte gelir |
+| İnternet | Gerekmez (güncelleme denetimi/indirmesi ve ağ yazıcısı hariç) |
+| Veri konumu | `%ProgramData%\E-Kasa` (yerel SQLite veritabanı) |
+| İsteğe bağlı donanım | ESC/POS termal fiş yazıcısı; USB modem veya seri arayan numara cihazı |
+
+## Bilinen Sınırlar
+
+- Tek bilgisayar içindir; bilgisayarlar arası senkronizasyon, çoklu kasa ve şube desteği yoktur.
+- ÖKC, mali fiş veya e-fatura düzenlemez; mali fiş yükümlülüğünü karşılamaz.
+- Kart ve yemek kartı provizyonu yapmaz; ödeme türleri yalnızca kayıttır.
+- TAPI desteği yoktur; arayan numara için USB modem (seri bağlantı) veya seri metin cihazı gerekir.
+- MSI kurulum dosyası dijital olarak imzasızdır; SmartScreen uyarısı gösterebilir.
+- Kısmi iade, indirim, personel yetkisi / kullanıcı hesabı ve mutfak ekranı yoktur.
+- Gerçek termal yazıcı ve USB arayan numara cihazıyla donanım doğrulaması cihaz modeline bağlıdır; kurulumdan sonra test baskı ve test araması yapmanız önerilir.
+
+## Geri Bildirim ve Destek
+
+Hata bildirimi, öneri ve sorularınız için [GitHub Issues](https://github.com/SaintPixelW/E-Kasa/issues) sayfasını kullanabilirsiniz.
+
+Lütfen sorun kaydına **müşteri adı, telefon numarası, adres veya satış verisi paylaşmayın**. Hata günlüğü paylaşmanız gerekiyorsa yalnızca ilgili satırı ve kişisel veri içermeyen kısmı ekleyin.
 
 ## Lisans
 
-E-Kasa ücretsiz kullanım için sunulmuştur; kaynak kodu kapalıdır. Kurulum ve kullanım koşulları için [EULA.md](EULA.md) dosyasına bakın.
+E-Kasa ücretsiz, kapalı kaynak bir yazılımdır. Kullanım koşulları için [EULA.md](EULA.md), uygulamada kullanılan üçüncü taraf bileşenlerin lisansları için [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt) dosyasına bakın. Yazılımın yeniden dağıtılması, satılması veya kiralanması yasaktır.
+
+## Sürüm Notları
+
+- Sürümler ve indirilebilir kurulum dosyaları: [Releases](https://github.com/SaintPixelW/E-Kasa/releases)
+- Değişiklik geçmişi: [CHANGELOG.md](CHANGELOG.md)
