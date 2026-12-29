@@ -147,7 +147,7 @@ Aşağıdaki görüntüler uygulamanın kendisinden, örnek işletme verileriyle
 - Ayarlar > Güncellemeler bölümünde sürüm bilgisi, sürüm notları ve **Denetle** düğmesi bulunur.
 - İndirilen MSI'ın SHA-256 özeti doğrulanır; doğrulanamayan dosya kurulmaz.
 - Kurulum per-machine yapıldığı için Windows yönetici izni (UAC) isteyebilir. Uygulama kapanır, kurulum tamamlanınca yeniden açılır.
-- Güncelleme zorunlu değildir; istediğiniz zaman erteleyebilir veya bildirimi kapatabilirsiniz.
+- Güncelleme zorunlu değildir; bildirimi kapatabilirsiniz; bir sonraki açılışta yeniden denetlenir.
 
 ## Kurulum ve ayarlar
 
@@ -197,7 +197,7 @@ USB arayan numara cihazı veya seri metin çıktısı veren USB modem, bilgisaya
 
 ### Güncelleme zorunlu mu?
 
-Hayır. Uygulama açılışta yeni sürüm olup olmadığını sessizce denetler; kurulumu siz onaylarsınız. Bildirimi kapatabilir veya sonraki bir zamana erteleyebilirsiniz.
+Hayır. Uygulama açılışta yeni sürüm olup olmadığını sessizce denetler; kurulumu siz onaylarsınız. Bildirimi kapatabilirsiniz; bir sonraki açılışta yeniden denetlenir.
 
 ### İnternet gerekir mi?
 

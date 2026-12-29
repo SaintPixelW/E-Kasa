@@ -50,6 +50,10 @@ Geçişli bağımlılıklar (MIT Lisansı):
 - Microsoft.Extensions.Logging.Abstractions 8.0.3 - Telif Hakkı (c) Microsoft
   Corporation. Tüm hakları saklıdır.
 - PDFsharp-GDI 6.2.4 - Telif Hakkı (c) 2026 empira
+- System.CodeDom 10.0.16 - Telif Hakkı (c) Microsoft Corporation. Tüm hakları
+  saklıdır.
+- System.IO.Packaging 8.0.1 - Telif Hakkı (c) Microsoft Corporation. Tüm
+  hakları saklıdır.
 
 Geçişli bağımlılıklar (Apache License 2.0):
 - SixLabors.Fonts 1.0.0 - Telif Hakkı (c) Six Labors

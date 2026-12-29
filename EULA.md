@@ -78,7 +78,3 @@ Geliştirici bu sözleşmeyi güncelleyebilir. Güncel metin, sürüm ve tarih b
 ## 13. İletişim
 
 Sorularınız için: <https://github.com/SaintPixelW/E-Kasa/issues>
-
----
-
-*Not: Bu metin hukuki danışmanlık değildir; yayından önce bir hukukçuya gözden geçirtmeniz önerilir.*
