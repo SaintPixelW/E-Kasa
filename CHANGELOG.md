@@ -1,5 +1,23 @@
 # Sürüm Notları
 
+## v0.4.1 — 30.12.2026
+
+Ekran uyumu ve arayan numara düzeltme sürümü.
+
+### Ekran uyumu
+
+- Uygulama büyütülmüş pencerede açılır; F11 ile tam ekran/pencereli geçiş yapılır, büyütülmüşken Esc normal boyuta döner.
+- 800×560 ve daha küçük ekranlarda/DPI ölçeklerinde sayfalar ve pencereler taşmaz; dar ekranda menü otomatik daralır.
+- Ödeme ve diğer pencereler ekrana sığar; içerik gerektiğinde kaydırılır.
+
+### Arayan numara
+
+- Otomatik seçim cihazı daha doğru bulur: portu serbest bırakır, tüm hızları dener, USB/arayan cihazı sistem portlarına tercih eder; AT yanıtlayan cihazı modem moduna alır.
+- Cihaz türü (Seri metin / Modem AT) elle seçilebilir; "Hızları Dene" ile 9600/19200/4800/115200 sırayla denenir.
+- Durum net görünür: "arama bekleniyor" ve ilk aramada "veri geliyor"; daha fazla numara biçimi (PHONE NUMBER, TEL, CID, NUMARA vb.) ve GİZLİ NUMARA tanınır.
+- Yeni Tanılama penceresi: maskeli canlı veri, "Hızları Dene", "Raporu Kaydet" (telefon numarası ve kişisel bilgi içermeyen rapor).
+- Kurulu 0.4.0 sürümünden yükseltme, veriler ve ayarlar korunarak yapılır.
+
 ## v0.4.0 — 29.12.2026
 
 Stabilizasyon sürümü: günlük kullanımda karşılaşılabilecek veri, güncelleme ve donanım sorunları giderildi; arayüz ve erişilebilirlik iyileştirildi.
