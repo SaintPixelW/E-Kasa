@@ -44,9 +44,9 @@ Kafe, büfe, dükkan, kuaför veya atölyenizde günlük satışı tek bilgisaya
 
 ## 3 Adımda Başla
 
-1. **İndir:** [Releases](https://github.com/SaintPixelW/E-Kasa/releases/latest) sayfasından `E-Kasa-Setup-0.4.1.msi` dosyasını (ve `.msi.sha256` doğrulama dosyasını) indirin. İndirdiğiniz dosyanın özetini şu komutla kontrol edebilirsiniz:
+1. **İndir:** [Releases](https://github.com/SaintPixelW/E-Kasa/releases/latest) sayfasından `E-Kasa-Setup-0.4.2.msi` dosyasını (ve `.msi.sha256` doğrulama dosyasını) indirin. İndirdiğiniz dosyanın özetini şu komutla kontrol edebilirsiniz:
    ```powershell
-   Get-FileHash .\E-Kasa-Setup-0.4.1.msi -Algorithm SHA256
+   Get-FileHash .\E-Kasa-Setup-0.4.2.msi -Algorithm SHA256
    ```
    Çıkan özet, `.msi.sha256` dosyasındaki değerle aynı olmalıdır.
 2. **Kur ve ayarla:** MSI dosyasını çalıştırın (Windows yönetici izni ister). MSI imzasız olduğu için SmartScreen "bilinmeyen yayıncı" uyarısı gösterebilir; **Daha fazla bilgi** → **Yine de çalıştır** ile devam edin. Kurulumdan sonra Ayarlar'dan işletme bilgilerinizi, masalarınızı ve isterseniz yazıcınızı girin.
@@ -126,7 +126,7 @@ Aşağıdaki görüntüler uygulamanın kendisinden, örnek işletme verileriyle
 <summary>Teknik ayrıntılar</summary>
 
 - **Fiş:** ESC/POS komutları; yazıcı bağlantısı Windows yazıcı kuyruğu (RAW) veya TCP 9100. Windows kuyruğunda görünen USB yazıcılar kullanılabilir; kuyruğu olmayan USB aygıtlar bilgi amaçlı listelenir. Kodlama seçenekleri: CP857 (varsayılan), CP1254, CP437; fişte `₺` yerine `TL` yazılır.
-- **Arayan numara:** USB modem üzerinden AT komutları (COM port) veya seri metin çıktısı veren arayan numara cihazı. TAPI desteği yoktur. Ham veri günlüğü `logs\callerid-raw.log` dosyasına yazılır. Tanılama penceresi ve raporu telefon numaralarını maskeler; işletme, müşteri, bilgisayar veya ağ adresi bilgisi içermez.
+- **Arayan numara:** USB modem üzerinden AT komutları (COM port) veya seri metin çıktısı veren arayan numara cihazı. TAPI desteği yoktur. Ham veri günlüğü `logs\callerid-raw.log` dosyasına yazılır. Tanılama penceresi ve raporu telefon numaralarını maskeler; işletme, müşteri, kullanıcı, bilgisayar veya ağ adresi bilgisi içermez.
 - **Veritabanı:** Yerel SQLite (`ekasa.db`); tüm tutarlar kuruş cinsinden tam sayı olarak tutulur. Veriler `%ProgramData%\E-Kasa` altında; günlükler `logs\` altındadır.
 - **Güncelleme:** GitHub Releases API'si (`SaintPixelW/E-Kasa`) kullanılır; indirilen MSI `%LOCALAPPDATA%\E-Kasa\updates` klasörüne iner, gizli PowerShell betiği uygulamanın kapanmasını bekler ve yönetici izniyle kurar. Ayrıntılı günlük: `logs\update.log`.
 - **Çevrimdışı:** Uygulama yerel ağ dışında yalnızca güncelleme denetimi ve onaylı güncelleme indirmesi için internete çıkar.
@@ -153,7 +153,7 @@ Aşağıdaki görüntüler uygulamanın kendisinden, örnek işletme verileriyle
 
 ## Kurulum ve ayarlar
 
-1. [Releases](https://github.com/SaintPixelW/E-Kasa/releases/latest) sayfasından `E-Kasa-Setup-0.4.1.msi` dosyasını indirin.
+1. [Releases](https://github.com/SaintPixelW/E-Kasa/releases/latest) sayfasından `E-Kasa-Setup-0.4.2.msi` dosyasını indirin.
 2. MSI dosyasını çalıştırın. Windows yönetici izni (UAC) ister; kurulum bilgisayardaki tüm kullanıcılar için `Program Files\E-Kasa` klasörüne yapılır. MSI imzasız olduğu için SmartScreen uyarısı çıkabilir: **Daha fazla bilgi** → **Yine de çalıştır**.
 3. Kurulum sihirbazını tamamlayın. Masaüstüne ve Başlat menüsüne `E-Kasa` kısayolu eklenir.
 4. Uygulamayı açın ve Ayarlar'dan ilk ayarları yapın:
@@ -195,7 +195,7 @@ USB arayan numara cihazı veya seri metin çıktısı veren USB modem, bilgisaya
 
 ### Arayan numara görünmüyorsa ne yapmalıyım?
 
-Ayarlar > Arayan Numara Cihazı bölümünde **Cihazları Tara** veya **Otomatik Seç** ile başlayın; cihaz türünü (Seri metin / Modem AT) kontrol edip **Kaydet ve Bağlan**'a basın. Telefon aradığında numara hâlâ görünmüyorsa **Tanılama**'yı açın, telefonu bir kez arayın ve gelen veriyi izleyin; veri yoksa **Hızları Dene**'yi kullanın. Sorun sürerse **Raporu Kaydet** ile oluşan tanılama raporunu paylaşın; rapor telefon numarası, işletme/müşteri bilgisi ve bilgisayar adı içermez.
+Ayarlar > Arayan Numara Cihazı bölümünde **Cihazları Tara** veya **Otomatik Seç** ile başlayın; cihaz türünü (Seri metin / Modem AT) kontrol edip **Kaydet ve Bağlan**'a basın. Telefon aradığında numara hâlâ görünmüyorsa **Tanılama**'yı açın, telefonu bir kez arayın ve gelen veriyi izleyin; veri yoksa **Hızları Dene**'yi kullanın. Sorun sürerse **Raporu Kaydet** ile oluşan tanılama raporunu paylaşın; rapor telefon numarası, işletme/müşteri bilgisi, kullanıcı/bilgisayar adı ve ağ adresi içermez.
 
 ### Hata veya öneri nasıl bildiririm?
 

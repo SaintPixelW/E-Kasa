@@ -1,5 +1,13 @@
 # Sürüm Notları
 
+## v0.4.2 — 30.12.2026
+
+Tanılama gizlilik yaması.
+
+- Tanılama raporu ve canlı akış, Windows kullanıcı klasörü yollarını ve ağ paylaşımı bilgisayar adlarını `(kullanici)` / `(bilgisayar)` olarak maskeler.
+- Yazıcı listesindeki ağ adresi/port adları maskelenir; yerel USB/COM portları rakam maskeli kalır.
+- Kesilmiş günlük dosyaları Türkçe karakterleri bozmadan çözülür; hız denemesinden sonra bağlantı kurulamazsa pencere yanlışlıkla "bağlandı" demez, uyarı gösterir.
+
 ## v0.4.1 — 30.12.2026
 
 Ekran uyumu ve arayan numara düzeltme sürümü.
