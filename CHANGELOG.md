@@ -1,5 +1,26 @@
 # Sürüm Notları
 
+## v0.4.3 — 30.12.2026
+
+Pencere düğmeleri, kolay ürün ekleme ve isteğe bağlı destek sürümü.
+
+### Pencere
+
+- Ana pencerede küçültme, büyütme/geri yükleme ve kapatma düğmeleri yeniden görünür.
+- Büyütülmüş başlangıç, F11 ile tam ekran/pencereli geçiş ve küçük ekran uyumu korunur.
+
+### Ürünler
+
+- Ürünler sayfasında belirgin **Kategori Ekle** butonu eklendi.
+- Hiç kategori yokken sayfa ne yapılacağını açıkça gösterir; **Yeni Ürün**'e basınca önce kategori adı sorulur, kategori eklenince ürün penceresi otomatik açılır.
+
+### İsteğe Bağlı Destek
+
+- E-Kasa tamamen ücretsizdir ve reklam içermez. Bağış yapmak kesinlikle zorunlu değildir; tüm özellikler bağış yapmadan da eksiksiz çalışır.
+- Destek olmak isteyenler için sol menüde ve Ayarlar'da **Bağış Yap** butonu; Solana (SOL) QR kodu ve kopyalanabilir adres.
+- Bağış hatırlatması haftada en fazla bir kez gösterilir; "Bu hatırlatmayı bir daha gösterme" seçilebilir.
+- Kullanım koşulları güncellendi (ücretsiz/reklamsız kullanım, isteğe bağlı bağışlar ve sorumluluk sınırı).
+
 ## v0.4.2 — 30.12.2026
 
 Tanılama gizlilik yaması.

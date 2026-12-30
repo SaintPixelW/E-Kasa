@@ -44,9 +44,9 @@ Kafe, büfe, dükkan, kuaför veya atölyenizde günlük satışı tek bilgisaya
 
 ## 3 Adımda Başla
 
-1. **İndir:** [Releases](https://github.com/SaintPixelW/E-Kasa/releases/latest) sayfasından `E-Kasa-Setup-0.4.2.msi` dosyasını (ve `.msi.sha256` doğrulama dosyasını) indirin. İndirdiğiniz dosyanın özetini şu komutla kontrol edebilirsiniz:
+1. **İndir:** [Releases](https://github.com/SaintPixelW/E-Kasa/releases/latest) sayfasından `E-Kasa-Setup-0.4.3.msi` dosyasını (ve `.msi.sha256` doğrulama dosyasını) indirin. İndirdiğiniz dosyanın özetini şu komutla kontrol edebilirsiniz:
    ```powershell
-   Get-FileHash .\E-Kasa-Setup-0.4.2.msi -Algorithm SHA256
+   Get-FileHash .\E-Kasa-Setup-0.4.3.msi -Algorithm SHA256
    ```
    Çıkan özet, `.msi.sha256` dosyasındaki değerle aynı olmalıdır.
 2. **Kur ve ayarla:** MSI dosyasını çalıştırın (Windows yönetici izni ister). MSI imzasız olduğu için SmartScreen "bilinmeyen yayıncı" uyarısı gösterebilir; **Daha fazla bilgi** → **Yine de çalıştır** ile devam edin. Kurulumdan sonra Ayarlar'dan işletme bilgilerinizi, masalarınızı ve isterseniz yazıcınızı girin.
@@ -77,7 +77,7 @@ Aşağıdaki görüntüler uygulamanın kendisinden, örnek işletme verileriyle
 
 ### Ürün ve Stok
 
-- Kategori ve ürün yönetimi: ekleme, düzenleme, silme ve arama.
+- Kategori ve ürün yönetimi: ekleme, düzenleme, silme ve arama. Ürünler sayfasında belirgin **Kategori Ekle** butonu vardır; hiç kategori yokken **Yeni Ürün**'e basarsanız önce kategori adı sorulur, ardından ürün penceresi açılır.
 - Ürün bazında ad, fiyat ve KDV oranı.
 - İsteğe bağlı stok takibi: ödeme alındığında stok düşer, iptalde geri eklenir; stoğu sıfıra veya altına düşen ürünler için ödeme sonrası uyarı gösterilir.
 
@@ -113,12 +113,14 @@ Aşağıdaki görüntüler uygulamanın kendisinden, örnek işletme verileriyle
 ### Arayüz
 
 - Göz yormayan sıcak koyu tema: bütün gün metin ve tablo okumaya uygun, düşük parlaklıklı arayüz.
+- Pencere başlık çubuğunda küçültme, büyütme/geri yükleme ve kapatma düğmeleri; koyu tema korunur.
 - Ekran uyumu: küçük ekranlarda ve yüksek DPI ölçeklerinde sayfalar ve pencereler taşmaz; dar ekranda menü daralır, F11 ile tam ekran/pencereli geçiş yapılır.
 - Net durum renkleri ve okunaklı yazı tipleri; klavye ile hızlı giriş (ödeme penceresinde Enter ile satır ekleme).
 
 ### Ayarlar ve Güncelleme
 
 - İşletme bilgileri, ödeme türleri, masalar, fiş yazıcısı, arayan numara cihazı ve veri klasörü tek yerde.
+- İsteğe bağlı destek: Sol menüde ve Ayarlar'da **Bağış Yap** butonu; bağış yapmak kesinlikle zorunlu değildir, tüm özellikler bağışsız çalışır.
 - Açılışta sessiz güncelleme denetimi; yeni sürüm varsa bildirim çubuğu.
 - Tek tıkla indir ve kur; indirilen dosyanın SHA-256 özeti doğrulanır, doğrulanamayan dosya kurulmaz.
 
@@ -137,6 +139,7 @@ Aşağıdaki görüntüler uygulamanın kendisinden, örnek işletme verileriyle
 
 - Satışlar, adisyonlar, ürünler, müşteriler ve ayarlar `%ProgramData%\E-Kasa\ekasa.db` dosyasındaki yerel SQLite veritabanında tutulur.
 - Bulut yok, hesap yok, reklam yok, telemetri yok. Verileriniz bilgisayarınızdan dışarı gönderilmez.
+- Tanılama raporları da hiçbir yere otomatik gönderilmez; yalnızca siz **Raporu Kaydet** dediğinizde seçtiğiniz yerel dosyaya yazılır.
 - İnternet yalnızca üç durumda kullanılır: açılıştaki güncelleme denetimi (GitHub API), sizin onayınızla güncelleme indirmesi ve ağ üzerinden fiş yazıcısı.
 - **Yedekleme:** Uygulama kapalıyken `%ProgramData%\E-Kasa` klasörünü kopyalamanız yeterlidir. Başka bir bilgisayara taşımak için aynı klasörü yeni bilgisayarda aynı yola kopyalayın.
 - Veritabanı şifreli değildir; aynı bilgisayardaki Windows kullanıcıları dosyaya erişebilir. Müşteri verilerinizin korunması (KVKK dahil) işletmenizin sorumluluğundadır.
@@ -153,7 +156,7 @@ Aşağıdaki görüntüler uygulamanın kendisinden, örnek işletme verileriyle
 
 ## Kurulum ve ayarlar
 
-1. [Releases](https://github.com/SaintPixelW/E-Kasa/releases/latest) sayfasından `E-Kasa-Setup-0.4.2.msi` dosyasını indirin.
+1. [Releases](https://github.com/SaintPixelW/E-Kasa/releases/latest) sayfasından `E-Kasa-Setup-0.4.3.msi` dosyasını indirin.
 2. MSI dosyasını çalıştırın. Windows yönetici izni (UAC) ister; kurulum bilgisayardaki tüm kullanıcılar için `Program Files\E-Kasa` klasörüne yapılır. MSI imzasız olduğu için SmartScreen uyarısı çıkabilir: **Daha fazla bilgi** → **Yine de çalıştır**.
 3. Kurulum sihirbazını tamamlayın. Masaüstüne ve Başlat menüsüne `E-Kasa` kısayolu eklenir.
 4. Uygulamayı açın ve Ayarlar'dan ilk ayarları yapın:
@@ -167,7 +170,11 @@ Aşağıdaki görüntüler uygulamanın kendisinden, örnek işletme verileriyle
 
 ### Ücretli mi?
 
-Hayır. E-Kasa ücretsizdir; reklam göstermez, hesap açmanızı istemez, abonelik veya ehliyet anahtarı gerektirmez. Kaynak kodu kapalıdır; kullanım koşulları [EULA.md](EULA.md) dosyasındadır.
+Hayır. E-Kasa ücretsizdir; reklam göstermez, hesap açmanızı istemez, abonelik veya ehliyet anahtarı gerektirmez. Kaynak kodu kapalıdır; kullanım koşulları [EULA.md](EULA.md) dosyasındadır. Bağış yapmak kesinlikle zorunlu değildir; tüm özellikler bağış yapmadan da eksiksiz çalışır.
+
+### E-Kasa'yı nasıl destekleyebilirim?
+
+E-Kasa tamamen ücretsizdir ve reklam içermez. Bağış yapmak kesinlikle zorunlu değildir; tüm özellikler bağış yapmadan da eksiksiz çalışır. Destek olmak isterseniz uygulamadaki **Bağış Yap** butonundan Solana (SOL) ağı ile bağış yapabilirsiniz: `3ZQWQ4318ufQUPwzaScXfVXxhSsb8yrkaWubDrxWyLpp`. Yalnızca Solana (SOL) ağı ve uygulamada gösterilen güncel adresi kullanın; farklı ağ veya yanlış adres kullanımından doğabilecek kayıplardan sorumluluk kabul edilmez. Bağışlar gönüllüdür; mal/hizmet, garanti veya destek taahhüdü oluşturmaz.
 
 ### ÖKC, mali fiş veya e-fatura düzenliyor mu?
 
@@ -237,7 +244,7 @@ Lütfen sorun kaydına **müşteri adı, telefon numarası, adres veya satış v
 
 ## Lisans
 
-E-Kasa ücretsiz, kapalı kaynak bir yazılımdır. Kullanım koşulları için [EULA.md](EULA.md), uygulamada kullanılan üçüncü taraf bileşenlerin lisansları için [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt) dosyasına bakın. Yazılımın yeniden dağıtılması, satılması veya kiralanması yasaktır.
+E-Kasa ücretsiz, reklamsız, kapalı kaynak bir yazılımdır. Bağış yapmak isteğe bağlıdır ve hiçbir özelliği kısıtlamaz. Kullanım koşulları için [EULA.md](EULA.md), uygulamada kullanılan üçüncü taraf bileşenlerin lisansları için [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt) dosyasına bakın. Yazılımın yeniden dağıtılması, satılması veya kiralanması yasaktır.
 
 ## Sürüm Notları
 
