@@ -1,5 +1,28 @@
 # Sürüm Notları
 
+## v0.5.0 — 30.12.2026
+
+Hızlı satış, indirim, isteğe bağlı fiş ve otomatik kurulum sürümü.
+
+### Hızlı Satış
+
+- Kasa ekranında **Gel Al** butonu: masa seçmeden hemen adisyon açılır.
+- Ödeme penceresinde **Tahsil Et** tek tıkla kalan tutarı alıp adisyonu kapatır; tam tutarda Enter da yeterlidir.
+
+### İndirim
+
+- Adisyon düzenleyicide **İndirim %** kutusu: 0–100 arası yüzde girip uygulayın; tutar hesaptan düşer, fiş ve raporlara net yansır.
+
+### Fiş Yazdır
+
+- Her ödemede fiş basılmaz. Ödeme penceresindeki **Fiş Yazdır** kutusu varsayılan olarak kapalıdır; yalnız işaretlerseniz fiş yazdırılır.
+
+### Otomatik Kurulum
+
+- Yazıcılar: Ayarlar'da **Otomatik Kur ve Test Et** uygun termal yazıcıyı seçer, genişliği (58/80 mm) ayarlar ve test fişi yazdırır; uygulama açılışında da yazıcı yoksa uygun olanı otomatik seçer.
+- Arayan numara: Ayarlar'da **Otomatik Kur (telefonu arayın)** tüm COM portlarını ve hızları dener, gelen aramayı bulduğu ayarı kaydeder. Aramalar başka bir uygulamaya/tablete (ör. Yeppos) düşüyorsa E-Kasa bu aramayı göremez; arayan numara cihazı bilgisayara bağlı olmalıdır.
+- Tanılama raporuna COM portları ve cihaz listesi eklendi.
+
 ## v0.4.3 — 30.12.2026
 
 Pencere düğmeleri, kolay ürün ekleme ve isteğe bağlı destek sürümü.

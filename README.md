@@ -44,13 +44,13 @@ Kafe, büfe, dükkan, kuaför veya atölyenizde günlük satışı tek bilgisaya
 
 ## 3 Adımda Başla
 
-1. **İndir:** [Releases](https://github.com/SaintPixelW/E-Kasa/releases/latest) sayfasından `E-Kasa-Setup-0.4.3.msi` dosyasını (ve `.msi.sha256` doğrulama dosyasını) indirin. İndirdiğiniz dosyanın özetini şu komutla kontrol edebilirsiniz:
+1. **İndir:** [Releases](https://github.com/SaintPixelW/E-Kasa/releases/latest) sayfasından `E-Kasa-Setup-0.5.0.msi` dosyasını (ve `.msi.sha256` doğrulama dosyasını) indirin. İndirdiğiniz dosyanın özetini şu komutla kontrol edebilirsiniz:
    ```powershell
-   Get-FileHash .\E-Kasa-Setup-0.4.3.msi -Algorithm SHA256
+   Get-FileHash .\E-Kasa-Setup-0.5.0.msi -Algorithm SHA256
    ```
    Çıkan özet, `.msi.sha256` dosyasındaki değerle aynı olmalıdır.
 2. **Kur ve ayarla:** MSI dosyasını çalıştırın (Windows yönetici izni ister). MSI imzasız olduğu için SmartScreen "bilinmeyen yayıncı" uyarısı gösterebilir; **Daha fazla bilgi** → **Yine de çalıştır** ile devam edin. Kurulumdan sonra Ayarlar'dan işletme bilgilerinizi, masalarınızı ve isterseniz yazıcınızı girin.
-3. **Satışa başla:** Kasa ekranında masa veya açık adisyon seçin, ürünleri ekleyin, **Ödeme Al** ile nakit/kart gibi türleri işleyin. Fiş istemiyorsanız yazıcı ayarı yapmanız gerekmez.
+3. **Satışa başla:** Kasa ekranında masa veya **Gel Al**/**Açık Adisyon** seçin, ürünleri ekleyin, gerekirse **İndirim %** uygulayın ve **Ödeme Al** → **Tahsil Et** ile nakit/kart gibi türleri işleyin. Fiş yalnız ödeme penceresinde **Fiş Yazdır**'ı işaretlerseniz basılır.
 
 ## Ekran Görüntüleri
 
@@ -70,6 +70,10 @@ Aşağıdaki görüntüler uygulamanın kendisinden, örnek işletme verileriyle
 - **Masa grid'i:** Boş ve dolu masalar tek ekranda; dolu masada açık tutar, durum ve açılış saati görünür.
 - **Açık adisyon:** Masa seçmeden paket/tezgah satışı için adisyon açabilir, adisyona etiket verebilirsiniz.
 - **Hızlı ürün ekleme:** Kategori filtresi ve arama ile ürün ekleme, adet artırma/azaltma, kalem silme.
+- **Gel Al:** Masaya bağlı olmadan tek tıkla "Gel Al" adisyonu açar; ürünleri ekleyip hemen tahsil edebilirsiniz.
+- **Hızlı tahsil:** Ödeme penceresindeki **Tahsil Et** kalan tutarı seçili türle alıp adisyonu tek tıkla kapatır; tam tutarda Enter da yeterlidir.
+- **Manuel indirim:** Adisyon düzenleyicide **İndirim %** kutusuna 0–100 arası yüzde yazıp uygulayın; tutar hesaptan düşer, fiş ve raporlara net yansır.
+- **İsteğe bağlı fiş:** Ödeme penceresindeki **Fiş Yazdır** kutusu varsayılan olarak kapalıdır; yalnız işaretlerseniz fiş yazdırılır.
 - **Parçalı ödeme:** Aynı adisyonu birden fazla ödeme türüyle kapatabilirsiniz (ör. Yemek Kartı + Nakit).
 - **Masa taşıma ve birleştirme:** Açık adisyonu başka masaya taşıyabilir veya iki adisyonu birleştirebilirsiniz.
 - **Aynı gün iptal:** Aynı gün içinde ödenmiş satışı iptal edebilirsiniz; iptaller raporda ayrıca listelenir.
@@ -92,8 +96,9 @@ Aşağıdaki görüntüler uygulamanın kendisinden, örnek işletme verileriyle
 - ESC/POS termal fiş yazıcı desteği; 80 mm ve 58 mm kâğıt genişliği.
 - Windows yazıcı kuyruğu üzerinden USB/sürücü yazıcılar veya ağ üzerinden (IP adresi ve port ile) yazıcı bağlantısı.
 - Otomatik tarama, listeden seçim, manuel IP/port ekleme ve test baskı.
-- Türkçe karakter desteği; ödeme sonrası otomatik fiş yazdırma kapatılabilir.
+- Türkçe karakter desteği; fiş yazdırma her ödemede **Fiş Yazdır** kutusuyla ayrı seçilir (varsayılan kapalı).
 - Yazıcı zorunlu değildir; yazıcı olmadan da satış, ödeme ve raporlar çalışır.
+- **Otomatik yazıcı kurulumu:** Ayarlar'da **Otomatik Kur ve Test Et** uygun termal yazıcıyı seçer, 58/80 mm genişliği ayarlar ve test fişi yazdırır; açılışta yazıcı yoksa uygun olanı otomatik seçer.
 
 ### Müşteri ve Arayan Numara
 
@@ -115,11 +120,11 @@ Aşağıdaki görüntüler uygulamanın kendisinden, örnek işletme verileriyle
 - Göz yormayan sıcak koyu tema: bütün gün metin ve tablo okumaya uygun, düşük parlaklıklı arayüz.
 - Pencere başlık çubuğunda küçültme, büyütme/geri yükleme ve kapatma düğmeleri; koyu tema korunur.
 - Ekran uyumu: küçük ekranlarda ve yüksek DPI ölçeklerinde sayfalar ve pencereler taşmaz; dar ekranda menü daralır, F11 ile tam ekran/pencereli geçiş yapılır.
-- Net durum renkleri ve okunaklı yazı tipleri; klavye ile hızlı giriş (ödeme penceresinde Enter ile satır ekleme).
+- Net durum renkleri ve okunaklı yazı tipleri; klavye ile hızlı giriş (ödeme penceresinde tam tutarda Enter ile tahsil).
 
 ### Ayarlar ve Güncelleme
 
-- İşletme bilgileri, ödeme türleri, masalar, fiş yazıcısı, arayan numara cihazı ve veri klasörü tek yerde.
+- İşletme bilgileri, ödeme türleri, masalar, fiş yazıcısı (otomatik kurulum), arayan numara cihazı (otomatik kurulum), veri klasörü ve güncellemeler tek yerde.
 - İsteğe bağlı destek: Sol menüde ve Ayarlar'da **Bağış Yap** butonu; bağış yapmak kesinlikle zorunlu değildir, tüm özellikler bağışsız çalışır.
 - Açılışta sessiz güncelleme denetimi; yeni sürüm varsa bildirim çubuğu.
 - Tek tıkla indir ve kur; indirilen dosyanın SHA-256 özeti doğrulanır, doğrulanamayan dosya kurulmaz.
@@ -156,7 +161,7 @@ Aşağıdaki görüntüler uygulamanın kendisinden, örnek işletme verileriyle
 
 ## Kurulum ve ayarlar
 
-1. [Releases](https://github.com/SaintPixelW/E-Kasa/releases/latest) sayfasından `E-Kasa-Setup-0.4.3.msi` dosyasını indirin.
+1. [Releases](https://github.com/SaintPixelW/E-Kasa/releases/latest) sayfasından `E-Kasa-Setup-0.5.0.msi` dosyasını indirin.
 2. MSI dosyasını çalıştırın. Windows yönetici izni (UAC) ister; kurulum bilgisayardaki tüm kullanıcılar için `Program Files\E-Kasa` klasörüne yapılır. MSI imzasız olduğu için SmartScreen uyarısı çıkabilir: **Daha fazla bilgi** → **Yine de çalıştır**.
 3. Kurulum sihirbazını tamamlayın. Masaüstüne ve Başlat menüsüne `E-Kasa` kısayolu eklenir.
 4. Uygulamayı açın ve Ayarlar'dan ilk ayarları yapın:
@@ -194,7 +199,7 @@ MSI kurulum dosyası dijital olarak imzalanmamıştır; bu yüzden Windows "bili
 
 ### Fiş yazıcısı zorunlu mu?
 
-Hayır. Yazıcı olmadan da satış, ödeme, stok ve raporlar çalışır. ESC/POS destekli termal yazıcınız varsa Ayarlar > Fiş Yazıcısı bölümünden ekleyip test baskı yapabilirsiniz.
+Hayır. Yazıcı olmadan da satış, ödeme, stok ve raporlar çalışır. ESC/POS destekli termal yazıcınız varsa Ayarlar > Yazıcı Seçimi bölümünde **Otomatik Kur ve Test Et**'e basın; uygun yazıcı seçilip test fişi yazdırılır. Gerekirse listeden elle seçip **Test Baskı** yapabilirsiniz.
 
 ### Arayan numara nasıl çalışır?
 
@@ -202,7 +207,9 @@ USB arayan numara cihazı veya seri metin çıktısı veren USB modem, bilgisaya
 
 ### Arayan numara görünmüyorsa ne yapmalıyım?
 
-Ayarlar > Arayan Numara Cihazı bölümünde **Cihazları Tara** veya **Otomatik Seç** ile başlayın; cihaz türünü (Seri metin / Modem AT) kontrol edip **Kaydet ve Bağlan**'a basın. Telefon aradığında numara hâlâ görünmüyorsa **Tanılama**'yı açın, telefonu bir kez arayın ve gelen veriyi izleyin; veri yoksa **Hızları Dene**'yi kullanın. Sorun sürerse **Raporu Kaydet** ile oluşan tanılama raporunu paylaşın; rapor telefon numarası, işletme/müşteri bilgisi, kullanıcı/bilgisayar adı ve ağ adresi içermez.
+Ayarlar > Arayan Numara Cihazı bölümünde **Otomatik Kur (telefonu arayın)**'a basın ve telefonu birkaç kez arayın; uygulama COM portlarını ve hızları otomatik dener, ilk gelen aramada ayarı kaydeder. Dilerseniz **Cihazları Tara** / **Otomatik Seç** ile cihaz türünü (Seri metin / Modem AT) elle de seçebilirsiniz. Telefon aradığında numara hâlâ görünmüyorsa **Tanılama**'yı açın, telefonu bir kez arayın ve gelen veriyi/cihaz listesini izleyin; veri yoksa **Hızları Dene**'yi kullanın. Sorun sürerse **Raporu Kaydet** ile oluşan tanılama raporunu paylaşın; rapor telefon numarası, işletme/müşteri bilgisi, kullanıcı/bilgisayar adı ve ağ adresi içermez.
+
+**Önemli:** Aramalar aynı Wi-Fi ağındaki başka bir uygulamaya veya tablete (ör. Yeppos) düşüyorsa E-Kasa bu aramaları göremez; arayan numara cihazının bu bilgisayara bağlı olması gerekir (veya telefon hattına hat ayırıcı ile bağlanması).
 
 ### Hata veya öneri nasıl bildiririm?
 
