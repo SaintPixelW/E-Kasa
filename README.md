@@ -44,9 +44,9 @@ Kafe, büfe, dükkan, kuaför veya atölyenizde günlük satışı tek bilgisaya
 
 ## 3 Adımda Başla
 
-1. **İndir:** [Releases](https://github.com/SaintPixelW/E-Kasa/releases/latest) sayfasından `E-Kasa-Setup-0.5.1.msi` dosyasını (ve `.msi.sha256` doğrulama dosyasını) indirin. İndirdiğiniz dosyanın özetini şu komutla kontrol edebilirsiniz:
+1. **İndir:** [Releases](https://github.com/SaintPixelW/E-Kasa/releases/latest) sayfasından `E-Kasa-Setup-0.5.2.msi` dosyasını (ve `.msi.sha256` doğrulama dosyasını) indirin. İndirdiğiniz dosyanın özetini şu komutla kontrol edebilirsiniz:
    ```powershell
-   Get-FileHash .\E-Kasa-Setup-0.5.1.msi -Algorithm SHA256
+   Get-FileHash .\E-Kasa-Setup-0.5.2.msi -Algorithm SHA256
    ```
    Çıkan özet, `.msi.sha256` dosyasındaki değerle aynı olmalıdır.
 2. **Kur ve ayarla:** MSI dosyasını çalıştırın (Windows yönetici izni ister). MSI imzasız olduğu için SmartScreen "bilinmeyen yayıncı" uyarısı gösterebilir; **Daha fazla bilgi** → **Yine de çalıştır** ile devam edin. Kurulumdan sonra Ayarlar'dan işletme bilgilerinizi, masalarınızı ve isterseniz yazıcınızı girin.
@@ -98,7 +98,7 @@ Aşağıdaki görüntüler uygulamanın kendisinden, örnek işletme verileriyle
 - Otomatik tarama, listeden seçim, manuel IP/port ekleme ve test baskı.
 - Türkçe karakter desteği; fiş yazdırma her ödemede **Fiş Yazdır** kutusuyla ayrı seçilir (varsayılan kapalı).
 - Yazıcı zorunlu değildir; yazıcı olmadan da satış, ödeme ve raporlar çalışır.
-- **Otomatik yazıcı kurulumu:** Ayarlar'da **Otomatik Kur ve Test Et** uygun termal yazıcıları sırayla test fişiyle dener, 58/80 mm genişliği ayarlar, yalnız çalışan yazıcıyı kaydeder; POSSIFY yazıcılar tanınır. Kırık yazıcı kuyruğunda (Win32 1905/1801) Test Baskı otomatik kurulumu yeniden başlatır.
+- **Otomatik yazıcı kurulumu:** Ayarlar'da **Otomatik Kur ve Test Et** Windows yazıcılarını ve aynı ağdaki TCP 9100 yazıcılarını sırayla test fişiyle dener, 58/80 mm genişliği ayarlar, yalnız çalışan yazıcıyı kaydeder; POSSIFY yazıcılar tanınır. Ağ yazıcıları IP:9100 üzerinden sürücü gerekmeden kullanılabilir. Kırık yazıcı kuyruğunda (Win32 1905/1801) Test Baskı otomatik kurulumu yeniden başlatır.
 
 ### Müşteri ve Arayan Numara
 
@@ -162,7 +162,7 @@ Aşağıdaki görüntüler uygulamanın kendisinden, örnek işletme verileriyle
 
 ## Kurulum ve ayarlar
 
-1. [Releases](https://github.com/SaintPixelW/E-Kasa/releases/latest) sayfasından `E-Kasa-Setup-0.5.1.msi` dosyasını indirin.
+1. [Releases](https://github.com/SaintPixelW/E-Kasa/releases/latest) sayfasından `E-Kasa-Setup-0.5.2.msi` dosyasını indirin.
 2. MSI dosyasını çalıştırın. Windows yönetici izni (UAC) ister; kurulum bilgisayardaki tüm kullanıcılar için `Program Files\E-Kasa` klasörüne yapılır. MSI imzasız olduğu için SmartScreen uyarısı çıkabilir: **Daha fazla bilgi** → **Yine de çalıştır**.
 3. Kurulum sihirbazını tamamlayın. Masaüstüne ve Başlat menüsüne `E-Kasa` kısayolu eklenir.
 4. Uygulamayı açın ve Ayarlar'dan ilk ayarları yapın:

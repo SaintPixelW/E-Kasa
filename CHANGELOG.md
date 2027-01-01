@@ -1,5 +1,13 @@
 # Sürüm Notları
 
+## v0.5.2 — 01.01.2027
+
+Ağ yazıcısı otomatik kurulumu.
+
+- **Otomatik Kur ve Test Et** artık aynı ağdaki TCP 9100 yazıcılarını da tarar, test fişiyle dener ve çalışan ilk yazıcıyı kaydeder. Sürücüsü kurulu olmayan veya bozuk kuyruklu ağ yazıcıları IP adresi üzerinden doğrudan kullanılabilir.
+- Açılışta otomatik yazıcı seçimi ağ yazıcılarını da kapsar.
+- C812A/C814A USB caller-ID ve diğer v0.5.1 özellikleri aynen devam eder.
+
 ## v0.5.1 — 01.01.2027
 
 C812A/C814A USB arayan numara cihazı desteği ve yazıcı düzeltmeleri.
