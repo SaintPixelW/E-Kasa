@@ -44,9 +44,9 @@ Kafe, büfe, dükkan, kuaför veya atölyenizde günlük satışı tek bilgisaya
 
 ## 3 Adımda Başla
 
-1. **İndir:** [Releases](https://github.com/SaintPixelW/E-Kasa/releases/latest) sayfasından `E-Kasa-Setup-0.5.0.msi` dosyasını (ve `.msi.sha256` doğrulama dosyasını) indirin. İndirdiğiniz dosyanın özetini şu komutla kontrol edebilirsiniz:
+1. **İndir:** [Releases](https://github.com/SaintPixelW/E-Kasa/releases/latest) sayfasından `E-Kasa-Setup-0.5.1.msi` dosyasını (ve `.msi.sha256` doğrulama dosyasını) indirin. İndirdiğiniz dosyanın özetini şu komutla kontrol edebilirsiniz:
    ```powershell
-   Get-FileHash .\E-Kasa-Setup-0.5.0.msi -Algorithm SHA256
+   Get-FileHash .\E-Kasa-Setup-0.5.1.msi -Algorithm SHA256
    ```
    Çıkan özet, `.msi.sha256` dosyasındaki değerle aynı olmalıdır.
 2. **Kur ve ayarla:** MSI dosyasını çalıştırın (Windows yönetici izni ister). MSI imzasız olduğu için SmartScreen "bilinmeyen yayıncı" uyarısı gösterebilir; **Daha fazla bilgi** → **Yine de çalıştır** ile devam edin. Kurulumdan sonra Ayarlar'dan işletme bilgilerinizi, masalarınızı ve isterseniz yazıcınızı girin.
@@ -98,14 +98,15 @@ Aşağıdaki görüntüler uygulamanın kendisinden, örnek işletme verileriyle
 - Otomatik tarama, listeden seçim, manuel IP/port ekleme ve test baskı.
 - Türkçe karakter desteği; fiş yazdırma her ödemede **Fiş Yazdır** kutusuyla ayrı seçilir (varsayılan kapalı).
 - Yazıcı zorunlu değildir; yazıcı olmadan da satış, ödeme ve raporlar çalışır.
-- **Otomatik yazıcı kurulumu:** Ayarlar'da **Otomatik Kur ve Test Et** uygun termal yazıcıyı seçer, 58/80 mm genişliği ayarlar ve test fişi yazdırır; açılışta yazıcı yoksa uygun olanı otomatik seçer.
+- **Otomatik yazıcı kurulumu:** Ayarlar'da **Otomatik Kur ve Test Et** uygun termal yazıcıları sırayla test fişiyle dener, 58/80 mm genişliği ayarlar, yalnız çalışan yazıcıyı kaydeder; POSSIFY yazıcılar tanınır. Kırık yazıcı kuyruğunda (Win32 1905/1801) Test Baskı otomatik kurulumu yeniden başlatır.
 
 ### Müşteri ve Arayan Numara
 
 - Müşteri kayıtları: ad, telefon, adres ve not; ad, telefon, adres veya nottan arama.
 - Arayan numara popup'ı: gelen aramada numara kayıtlıysa müşteri adı, adresi ve notu görünür.
 - Kayıtlı olmayan numara için **Müşteri Olarak Kaydet** ile tek tıkla kayıt.
-- Ayarlar > Arayan Numara Cihazı: cihazları tarama, otomatik seçim, cihaz türü (Seri metin / Modem AT), baud seçimi, "Hızları Dene", bağlanma ve durum.
+- C812A/C814A USB caller-ID desteği: Cihaz bilgisayara takıldığında E-Kasa otomatik algılar ve aramaları popup'ta gösterir. USB kablo tabletteki başka bir uygulamaya (ör. Yeppos) bağlıysa E-Kasa aramaları göremez; kablo bu bilgisayara takılmalıdır.
+- Ayarlar > Arayan Numara Cihazı: cihazları tarama, otomatik seçim, cihaz türü (Seri metin / Modem AT / Cidshow USB), baud seçimi, "Hızları Dene", bağlanma ve durum.
 - Tanılama penceresi: canlı maskeli veri, hız deneme ve telefon numarası/kişisel bilgi içermeyen rapor kaydetme.
 
 ### Raporlar
@@ -133,7 +134,7 @@ Aşağıdaki görüntüler uygulamanın kendisinden, örnek işletme verileriyle
 <summary>Teknik ayrıntılar</summary>
 
 - **Fiş:** ESC/POS komutları; yazıcı bağlantısı Windows yazıcı kuyruğu (RAW) veya TCP 9100. Windows kuyruğunda görünen USB yazıcılar kullanılabilir; kuyruğu olmayan USB aygıtlar bilgi amaçlı listelenir. Kodlama seçenekleri: CP857 (varsayılan), CP1254, CP437; fişte `₺` yerine `TL` yazılır.
-- **Arayan numara:** USB modem üzerinden AT komutları (COM port) veya seri metin çıktısı veren arayan numara cihazı. TAPI desteği yoktur. Ham veri günlüğü `logs\callerid-raw.log` dosyasına yazılır. Tanılama penceresi ve raporu telefon numaralarını maskeler; işletme, müşteri, kullanıcı, bilgisayar veya ağ adresi bilgisi içermez.
+- **Arayan numara:** Cidshow C811A/C812A/C814A USB caller-ID cihazları (sürücü gerekmez, otomatik algılanır), USB modem üzerinden AT komutları (COM port) veya seri metin çıktısı veren arayan numara cihazı. TAPI desteği yoktur. Ham veri günlüğü `logs\callerid-raw.log` dosyasına yazılır. Tanılama penceresi ve raporu telefon numaralarını maskeler; işletme, müşteri, kullanıcı, bilgisayar veya ağ adresi bilgisi içermez.
 - **Veritabanı:** Yerel SQLite (`ekasa.db`); tüm tutarlar kuruş cinsinden tam sayı olarak tutulur. Veriler `%ProgramData%\E-Kasa` altında; günlükler `logs\` altındadır.
 - **Güncelleme:** GitHub Releases API'si (`SaintPixelW/E-Kasa`) kullanılır; indirilen MSI `%LOCALAPPDATA%\E-Kasa\updates` klasörüne iner, gizli PowerShell betiği uygulamanın kapanmasını bekler ve yönetici izniyle kurar. Ayrıntılı günlük: `logs\update.log`.
 - **Çevrimdışı:** Uygulama yerel ağ dışında yalnızca güncelleme denetimi ve onaylı güncelleme indirmesi için internete çıkar.
@@ -161,7 +162,7 @@ Aşağıdaki görüntüler uygulamanın kendisinden, örnek işletme verileriyle
 
 ## Kurulum ve ayarlar
 
-1. [Releases](https://github.com/SaintPixelW/E-Kasa/releases/latest) sayfasından `E-Kasa-Setup-0.5.0.msi` dosyasını indirin.
+1. [Releases](https://github.com/SaintPixelW/E-Kasa/releases/latest) sayfasından `E-Kasa-Setup-0.5.1.msi` dosyasını indirin.
 2. MSI dosyasını çalıştırın. Windows yönetici izni (UAC) ister; kurulum bilgisayardaki tüm kullanıcılar için `Program Files\E-Kasa` klasörüne yapılır. MSI imzasız olduğu için SmartScreen uyarısı çıkabilir: **Daha fazla bilgi** → **Yine de çalıştır**.
 3. Kurulum sihirbazını tamamlayın. Masaüstüne ve Başlat menüsüne `E-Kasa` kısayolu eklenir.
 4. Uygulamayı açın ve Ayarlar'dan ilk ayarları yapın:
@@ -169,7 +170,7 @@ Aşağıdaki görüntüler uygulamanın kendisinden, örnek işletme verileriyle
    - **Masalar:** Masalarınızı ekleyin veya adlarını değiştirin.
    - **Ödeme Türleri:** Nakit, Kredi Kartı, Hediye ve Yemek Kartı hazır gelir; ihtiyacınıza göre düzenleyin.
    - **Fiş Yazıcısı (isteğe bağlı):** **Tara** ile yazıcıyı bulup seçin, kâğıt genişliğini (80/58 mm) belirleyip **Kaydet** ve **Test Baskı** yapın.
-   - **Arayan Numara Cihazı (isteğe bağlı):** **Cihazları Tara** ile cihazı bulun, seçin (veya **Otomatik Seç**), gerekirse cihaz türünü ve baud değerini belirleyip **Kaydet ve Bağlan**'a basın; veri gelmiyorsa **Tanılama**'yı açıp **Hızları Dene**'yi kullanın.
+   - **Arayan Numara Cihazı (isteğe bağlı):** Cidshow C812A/C814A USB kablosunu bilgisayara takın (otomatik algılanır). Diğer cihazlarda **Cihazları Tara** ile cihazı bulun, seçin (veya **Otomatik Seç**), gerekirse cihaz türünü ve baud değerini belirleyip **Kaydet ve Bağlan**'a basın; veri gelmiyorsa **Tanılama**'yı açıp **Hızları Dene**'yi kullanın.
 
 ## Sık Sorulanlar
 
@@ -199,15 +200,17 @@ MSI kurulum dosyası dijital olarak imzalanmamıştır; bu yüzden Windows "bili
 
 ### Fiş yazıcısı zorunlu mu?
 
-Hayır. Yazıcı olmadan da satış, ödeme, stok ve raporlar çalışır. ESC/POS destekli termal yazıcınız varsa Ayarlar > Yazıcı Seçimi bölümünde **Otomatik Kur ve Test Et**'e basın; uygun yazıcı seçilip test fişi yazdırılır. Gerekirse listeden elle seçip **Test Baskı** yapabilirsiniz.
+Hayır. Yazıcı olmadan da satış, ödeme, stok ve raporlar çalışır. ESC/POS destekli termal yazıcınız varsa Ayarlar > Yazıcı Seçimi bölümünde **Otomatik Kur ve Test Et**'e basın; uygun yazıcılar sırayla test edilir, çalışan kaydedilip test fişi yazdırılır. POSSIFY yazıcılar tanınır. "Yazıcı kuyruğu silinmiş/bulunamadı" hatasında (Win32 1905/1801) **Test Baskı** otomatik kurulumu yeniden çalıştırır.
 
 ### Arayan numara nasıl çalışır?
 
-USB arayan numara cihazı veya seri metin çıktısı veren USB modem, bilgisayara bağlanır; Ayarlar > Arayan Numara Cihazı bölümünden cihaz taranıp seçilir ve **Kaydet ve Bağlan**'a basılır. Telefon aradığında numara kayıtlıysa müşteri bilgisiyle popup açılır; kayıtlı değilse tek tıkla kaydedilebilir. TAPI desteği yoktur.
+Cidshow C811A/C812A/C814A USB caller-ID cihazları tak-çalıştır desteklenir; C812A/C814A bilgisayara takıldığında Ayarlar'da otomatik algılanır. Diğer USB modem veya seri metin çıktısı veren cihazlarda Ayarlar > Arayan Numara Cihazı bölümünden cihaz taranıp seçilir ve **Kaydet ve Bağlan**'a basılır. Telefon aradığında numara kayıtlıysa müşteri bilgisiyle popup açılır; kayıtlı değilse tek tıkla kaydedilebilir. TAPI desteği yoktur.
 
 ### Arayan numara görünmüyorsa ne yapmalıyım?
 
 Ayarlar > Arayan Numara Cihazı bölümünde **Otomatik Kur (telefonu arayın)**'a basın ve telefonu birkaç kez arayın; uygulama COM portlarını ve hızları otomatik dener, ilk gelen aramada ayarı kaydeder. Dilerseniz **Cihazları Tara** / **Otomatik Seç** ile cihaz türünü (Seri metin / Modem AT) elle de seçebilirsiniz. Telefon aradığında numara hâlâ görünmüyorsa **Tanılama**'yı açın, telefonu bir kez arayın ve gelen veriyi/cihaz listesini izleyin; veri yoksa **Hızları Dene**'yi kullanın. Sorun sürerse **Raporu Kaydet** ile oluşan tanılama raporunu paylaşın; rapor telefon numarası, işletme/müşteri bilgisi, kullanıcı/bilgisayar adı ve ağ adresi içermez.
+
+**C812A/C814A kullanıyorsanız:** USB kablosu tabletteki başka bir uygulamaya (ör. Yeppos) bağlıysa E-Kasa aramaları göremez. Kabloyu tabletten çıkarıp kasa bilgisayarına takın; E-Kasa cihazı otomatik algılar. Tek USB cihaz aynı anda iki bilgisayara bağlanamaz.
 
 **Önemli:** Aramalar aynı Wi-Fi ağındaki başka bir uygulamaya veya tablete (ör. Yeppos) düşüyorsa E-Kasa bu aramaları göremez; arayan numara cihazının bu bilgisayara bağlı olması gerekir (veya telefon hattına hat ayırıcı ile bağlanması).
 
@@ -231,14 +234,14 @@ Hayır. Uygulama çevrimdışı çalışır. İnternet yalnızca güncelleme den
 | Çalışma zamanı | Ek .NET kurulumu gerekmez; çalışma zamanı uygulamayla birlikte gelir |
 | İnternet | Gerekmez (güncelleme denetimi/indirmesi ve ağ yazıcısı hariç) |
 | Veri konumu | `%ProgramData%\E-Kasa` (yerel SQLite veritabanı) |
-| İsteğe bağlı donanım | ESC/POS termal fiş yazıcısı; USB modem veya seri arayan numara cihazı |
+| İsteğe bağlı donanım | ESC/POS termal fiş yazıcısı (POSSIFY dahil); Cidshow C811A/C812A/C814A USB caller-ID, USB modem veya seri arayan numara cihazı |
 
 ## Bilinen Sınırlar
 
 - Tek bilgisayar içindir; bilgisayarlar arası senkronizasyon, çoklu kasa ve şube desteği yoktur.
 - ÖKC, mali fiş veya e-fatura düzenlemez; mali fiş yükümlülüğünü karşılamaz.
 - Kart ve yemek kartı provizyonu yapmaz; ödeme türleri yalnızca kayıttır.
-- TAPI desteği yoktur; arayan numara için USB modem (seri bağlantı) veya seri metin cihazı gerekir.
+- TAPI desteği yoktur; arayan numara için Cidshow C811A/C812A/C814A USB caller-ID, USB modem (seri bağlantı) veya seri metin cihazı gerekir. Genel HID/ikili FSK protokolleri desteklenmez.
 - MSI kurulum dosyası dijital olarak imzasızdır; SmartScreen uyarısı gösterebilir.
 - Kısmi iade, indirim, personel yetkisi / kullanıcı hesabı ve mutfak ekranı yoktur.
 - Gerçek termal yazıcı ve USB arayan numara cihazıyla donanım doğrulaması cihaz modeline bağlıdır; kurulumdan sonra test baskı ve test araması yapmanız önerilir.

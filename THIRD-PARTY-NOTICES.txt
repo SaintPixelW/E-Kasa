@@ -32,6 +32,14 @@ Doğrudan bağımlılıklar (MIT Lisansı):
 Doğrudan bağımlılıklar (Apache License 2.0):
 - Dapper 2.1.100 - Telif Hakkı 2019 Stack Exchange, Inc.
 
+Donanım entegrasyon bileşeni (üretici SDK):
+- Cidshow cid.dll 9.0.0.0 (cidshow_x64/cid.dll) - Telif Hakkı (c) cidshow.com /
+  Sistemler Bilişim. C811A/C812A/C814A USB caller-ID cihazlarıyla entegrasyon
+  için üreticinin resmi SDK paketinden (sistemler.com/sdk) alınmıştır; kendi
+  lisansı kapsamında dağıtılır. Kaynak kodu E-Kasa deposunda yoktur; uygulama
+  içinde gömülü kaynak olarak taşınır ve çalışma zamanında kullanıcı profilinde
+  önbelleğe çıkarılır.
+
 Geçişli bağımlılıklar (MIT Lisansı):
 - WPF-UI.Abstractions 4.3.0 - Telif Hakkı (C) 2021-2026 Leszek Pomianowski
   and WPF UI Contributors

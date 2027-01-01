@@ -1,5 +1,20 @@
 # Sürüm Notları
 
+## v0.5.1 — 01.01.2027
+
+C812A/C814A USB arayan numara cihazı desteği ve yazıcı düzeltmeleri.
+
+### C812A / C814A USB Caller ID
+
+- C812A/C814A USB arayan numara cihazı artık doğrudan desteklenir; cihaz bilgisayara takıldığında E-Kasa otomatik algılar ve aramaları göstermeye başlar.
+- **Önemli:** C812A/C814A'nın USB kablosu tabletteki başka bir uygulamaya (ör. Yeppos) bağlıysa E-Kasa aramaları göremez. Kabloyu tabletten çıkarıp kasa bilgisayarına takın. Tek cihaz aynı anda iki yere bağlanamaz.
+- Ayarlar'da cihaz türü olarak `Cidshow USB (C812A/C814A)` seçilebilir; Tanılama raporunda cihazın bağlı olup olmadığı görünür.
+
+### Yazıcı
+
+- Otomatik yazıcı kurulumu artık her adayı gerçek test fişiyle dener; yalnız çalışan yazıcıyı kaydeder. POSSIFY yazıcılar tanınır.
+- "Yazıcı kuyruğu silinmiş / bulunamadı" hatasında Test Baskı otomatik kurulumu yeniden çalıştırır; kırık yazıcı kuyruğu atlanıp diğer yazıcılar denenir.
+
 ## v0.5.0 — 30.12.2026
 
 Hızlı satış, indirim, isteğe bağlı fiş ve otomatik kurulum sürümü.
